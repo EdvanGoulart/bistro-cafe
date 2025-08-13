@@ -2,7 +2,7 @@
 
 class Produto
 {
-    // ?int -> a ? siginifica que pode receber um inteiro ou um valor null
+    // ?int -> a ? siginifica que pode receber um inteiro ou um valor null, no banco o campo id é auto_increment
     private ?int $id;
     private string $tipo;
     private string $nome;
@@ -44,6 +44,16 @@ class Produto
     public function getImagem(): string
     {
         return $this->imagem;
+    }
+
+    public function getImagemDiretorio(): string
+    {
+        return 'img/' . $this->imagem;
+    }
+
+    public function setImagem($imagem): string
+    {
+        return $this->imagem = $imagem;
     }
 
     public function getPreco(): float

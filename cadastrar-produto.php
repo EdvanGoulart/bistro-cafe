@@ -12,6 +12,12 @@ if (isset($_POST['cadastro'])) {
         $_POST['preco'],
     );
 
+    if ($_FILES['imagem']['error'] == UPLOAD_ERR_OK) {
+        // uniqid() -> gera um id , estamos usando isso para caso o usuário passe arquivos com mesmo nome
+        $produto->setImagem(uniqid() . $_FILES['imagem']['name']);
+        move_uploaded_file($_FILES['imagem']['tmp_name'], $produto->getImagemDiretorio());
+    }
+
     $produtoRepositorio = new ProdutoRepositorio($pdo);
     $produtoRepositorio->salvar($produto);
 
@@ -49,7 +55,7 @@ if (isset($_POST['cadastro'])) {
         </section>
         <section class="container-form">
             <!-- Se eu não passar o action, ele envia os dados para a mesma página -->
-            <form method="POST">
+            <form method="POST" enctype="multipart/form-data">
 
                 <label for="nome">Nome</label>
                 <input type="text" id="nome" name="nome" placeholder="Digite o nome do produto" required>
